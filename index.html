@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minidonis Fit | Snacks Saludables de Proteína Sin Azúcar</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES DE DISEÑO (Paleta oficial Minidonis Fit)
+       ========================================================================== */
+    :root {
+      --azul-marino: #0B1F3A;
+      --azul-tarjeta: #112A4C;
+      --azul-borde: #1E3F6B;
+      --verde-azulado: #0F766E;
+      --verde-hover: #115E59;
+      --dorado: #D4A017;
+      --dorado-suave: rgba(212, 160, 23, 0.16);
+      --texto-claro: #F8FAFC;
+      --texto-secundario: #CBD5E1;
+      --error: #F87171;
+      --exito: #34D399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--azul-marino);
+      color: var(--texto-claro);
+      line-height: 1.5;
+      padding-bottom: 3rem;
+    }
+
+    /* ==========================================================================
+       ENCABEZADO Y NAVEGACIÓN
+       ========================================================================== */
+    header {
+      background: linear-gradient(180deg, #08172B 0%, var(--azul-marino) 100%);
+      border-bottom: 1px solid var(--azul-borde);
+      padding: 1.25rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .contenedor {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .marca h1 {
+      font-size: 1.35rem;
+      color: var(--dorado);
+      letter-spacing: 0.3px;
+    }
+
+    .marca p {
+      font-size: 0.85rem;
+      color: var(--texto-secundario);
+    }
+
+    .btn-panel {
+      background-color: var(--dorado-suave);
+      color: var(--dorado);
+      border: 1px solid var(--dorado);
+      padding: 0.6rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .btn-panel:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       SECCIONES Y TARJETAS
+       ========================================================================== */
+    section {
+      margin-top: 1.5rem;
+    }
+
+    .titulo-seccion {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dorado);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tarjeta {
+      background-color: var(--azul-tarjeta);
+      border: 1px solid var(--azul-borde);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    /* ==========================================================================
+       CATÁLOGO DE PRODUCTOS
+       ========================================================================== */
+    .producto-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .producto-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .producto-desc {
+      font-size: 0.85rem;
+      color: var(--texto-secundario);
+      margin-bottom: 0.35rem;
+    }
+
+    .producto-precio {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--dorado);
+    }
+
+    .etiqueta-fit {
+      display: inline-block;
+      background-color: var(--dorado-suave);
+      color: var(--dorado);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+    }
+
+    /* Controles grandes táctiles para celular */
+    .controles-cantidad {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background-color: var(--azul-marino);
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--azul-borde);
+    }
+
+    .btn-cantidad {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--verde-azulado);
+      color: white;
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-cantidad:hover {
+      background-color: var(--verde-hover);
+    }
+
+    .btn-cantidad.restar {
+      background-color: #1E3A5F;
+    }
+
+    .valor-cantidad {
+      min-width: 28px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       RESUMEN DEL CARRITO
+       ========================================================================== */
+    .linea-resumen {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--texto-secundario);
+    }
+
+    .linea-total {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--azul-borde);
+      padding-top: 0.75rem;
+      margin-top: 0.5rem;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--dorado);
+    }
+
+    .carrito-vacio {
+      color: var(--texto-secundario);
+      font-size: 0.92rem;
+      text-align: center;
+      padding: 0.5rem 0;
+    }
+
+    /* ==========================================================================
+       FORMULARIO DE ENTREGA
+       ========================================================================== */
+    .grupo-campo {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--texto-claro);
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--azul-borde);
+      background-color: var(--azul-marino);
+      color: var(--texto-claro);
+      font-size: 1rem;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--dorado);
+      border-color: var(--dorado);
+    }
+
+    .mensaje-error {
+      color: var(--error);
+      font-size: 0.82rem;
+      margin-top: 0.3rem;
+      display: none;
+    }
+
+    .mensaje-error.activo {
+      display: block;
+    }
+
+    .btn-instagram {
+      width: 100%;
+      min-height: 54px;
+      background-color: var(--verde-azulado);
+      color: #FFFFFF;
+      border: 2px solid var(--dorado);
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-instagram:hover {
+      background-color: var(--verde-hover);
+    }
+
+    .aviso-confirmacion {
+      margin-top: 0.85rem;
+      padding: 0.85rem;
+      border-radius: 10px;
+      background-color: rgba(52, 211, 153, 0.14);
+      border: 1px solid var(--exito);
+      color: var(--exito);
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .resumen-copiable {
+      margin-top: 0.5rem;
+      padding: 0.65rem;
+      border-radius: 8px;
+      background-color: var(--azul-marino);
+      border: 1px dashed var(--dorado);
+      color: var(--texto-claro);
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+    }
+
+    /* ==========================================================================
+       PANEL DE LA EMPRENDEDORA
+       ========================================================================== */
+    .oculto {
+      display: none !important;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .kpi-caja {
+      background-color: var(--azul-marino);
+      border: 1px solid var(--azul-borde);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+
+    .kpi-etiqueta {
+      font-size: 0.8rem;
+      color: var(--texto-secundario);
+    }
+
+    .kpi-valor {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--dorado);
+      margin-top: 0.2rem;
+    }
+
+    .tabla-responsive {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--azul-borde);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 0.65rem 0.6rem;
+      text-align: left;
+      border-bottom: 1px solid var(--azul-borde);
+    }
+
+    th {
+      background-color: #08172B;
+      color: var(--dorado);
+      font-weight: 700;
+    }
+
+    .acciones-panel {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .btn-secundario {
+      flex: 1;
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--dorado);
+      background-color: var(--dorado);
+      color: #0B1F3A;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-cerrar-panel {
+      min-height: 46px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--azul-borde);
+      background-color: var(--azul-marino);
+      color: var(--texto-secundario);
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="contenedor header-flex">
+      <div class="marca">
+        <h1>Minidonis Fit</h1>
+        <p>Snacks saludables de proteína sin azúcar • México</p>
+      </div>
+      <button type="button" class="btn-panel" id="btnAbrirPanel">
+        Panel Dueña
+      </button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- ======================================================================
+         VISTA 1: TIENDA Y FORMULARIO DE PEDIDO
+         ====================================================================== -->
+    <div id="vistaTienda">
+      <!-- 1. CATÁLOGO -->
+      <section>
+        <h2 class="titulo-seccion">1. Elige tus snacks saludables</h2>
+        <div id="listaProductos"></div>
+      </section>
+
+      <!-- 2. CARRITO Y TOTAL -->
+      <section>
+        <h2 class="titulo-seccion">2. Resumen de tu pedido</h2>
+        <div class="tarjeta" id="cajaCarrito">
+          <div id="detalleCarrito" class="carrito-vacio">
+            Todavía no agregas snacks. Toca el botón + de arriba.
+          </div>
+          <div id="totalesCarrito" class="oculto">
+            <div class="linea-resumen">
+              <span>Subtotal productos</span>
+              <span id="textoSubtotal">$0.00 MXN</span>
+            </div>
+            <div class="linea-resumen">
+              <span>Envío (<span id="textoCiudadEnvio">elige ciudad</span>)</span>
+              <span id="textoEnvio">$0.00 MXN</span>
+            </div>
+            <div class="linea-total">
+              <span>Total a pagar</span>
+              <span id="textoTotal">$0.00 MXN</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FORMULARIO DE DATOS -->
+      <section>
+        <h2 class="titulo-seccion">3. Datos para tu entrega</h2>
+        <form class="tarjeta" id="formPedido" novalidate>
+          <div class="grupo-campo">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" placeholder="Ej. Camila Rojas" required />
+            <div class="mensaje-error" id="errNombre">Escribe tu nombre completo (mínimo 3 letras).</div>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="celular">Celular (10 dígitos) *</label>
+            <input type="tel" id="celular" inputmode="numeric" maxlength="10" placeholder="Ej. 7571234567" required />
+            <div class="mensaje-error" id="errCelular">Ingresa un número de celular válido de 10 dígitos.</div>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="ciudad">Ciudad de entrega *</label>
+            <select id="ciudad" required>
+              <option value="">-- Selecciona tu ciudad --</option>
+              <option value="Tlapa Centro">Tlapa Centro (Envío Gratis)</option>
+              <option value="Surco">Surco (Envío $0.00 MXN)</option>
+              <option value="San Borja">San Borja (Envío $0.00 MXN)</option>
+            </select>
+            <div class="mensaje-error" id="errCiudad">Selecciona una ciudad disponible para tu entrega.</div>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="direccion">Dirección exacta y referencia *</label>
+            <input type="text" id="direccion" placeholder="Ej. Calle Hidalgo 45, Col. Centro, frente al parque" required />
+            <div class="mensaje-error" id="errDireccion">Escribe una dirección completa (mínimo 6 caracteres).</div>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="fecha">Fecha de entrega *</label>
+            <input type="date" id="fecha" required />
+            <div class="mensaje-error" id="errFecha">Elige una fecha válida (hoy o posterior).</div>
+          </div>
+
+          <div class="mensaje-error" id="errCarrito" style="margin-bottom: 0.75rem;">
+            Agrega al menos 1 producto al carrito antes de enviar tu pedido.
+          </div>
+
+          <button type="submit" class="btn-instagram">
+            Enviar pedido por Instagram DM
+          </button>
+
+          <div class="aviso-confirmacion" id="avisoExito">
+            <strong>¡Pedido guardado!</strong> Copiamos el resumen al portapapeles y abrimos Instagram DM para que solo lo pegues y envíes:
+            <div class="resumen-copiable" id="textoResumenGenerado"></div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         VISTA 2: ACCESO Y PANEL DE LA EMPRENDEDORA
+         ====================================================================== -->
+    <section id="vistaAcceso" class="oculto">
+      <div class="tarjeta">
+        <h2 class="titulo-seccion">Acceso para la emprendedora</h2>
+        <p style="font-size: 0.9rem; color: var(--texto-secundario); margin-bottom: 1rem;">
+          Ingresa tu clave para revisar los pedidos guardados en este celular y descargar el reporte CSV.
+        </p>
+        <div class="grupo-campo">
+          <label for="claveInput">Clave de acceso</label>
+          <input type="password" id="claveInput" placeholder="Escribe la clave..." />
+          <div class="mensaje-error" id="errClave">Clave incorrecta. Intenta de nuevo.</div>
+        </div>
+        <div class="acciones-panel">
+          <button type="button" class="btn-secundario" id="btnIngresarPanel">Entrar al panel</button>
+          <button type="button" class="btn-cerrar-panel" id="btnVolverTienda1">Volver</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="vistaPanel" class="oculto">
+      <div class="tarjeta">
+        <div class="header-flex" style="margin-bottom: 1rem;">
+          <h2 class="titulo-seccion" style="margin-bottom: 0;">Panel de Pedidos Minidonis Fit</h2>
+          <button type="button" class="btn-cerrar-panel" id="btnVolverTienda2">Cerrar panel</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-caja">
+            <div class="kpi-etiqueta">Total vendido</div>
+            <div class="kpi-valor" id="kpiTotalVendido">$0.00 MXN</div>
+          </div>
+          <div class="kpi-caja">
+            <div class="kpi-etiqueta">Pedidos registrados</div>
+            <div class="kpi-valor" id="kpiCantidadPedidos">0</div>
+          </div>
+        </div>
+
+        <div class="acciones-panel">
+          <button type="button" class="btn-secundario" id="btnExportarCSV">
+            Descargar reporte CSV
+          </button>
+        </div>
+
+        <div class="tabla-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Ciudad</th>
+                <th>Detalle</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="tablaPedidosBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ==========================================================================
+       1. CONFIGURACIÓN INICIAL Y DATOS DEL NEGOCIO
+       ========================================================================== */
+    const URL_INSTAGRAM_BASE = "https://www.instagram.com/minidonisfitgro?evlk=MThieGhnaWxzZHFhdw==";
+    const CLAVE_STORAGE = "minidonis_fit_pedidos_v1";
+
+    // NOTA DE SEGURIDAD: Esta clave de demostración está visible en el código
+    // del navegador y NO representa seguridad real para datos sensibles.
+    const CLAVE_DEMO = "monse2026";
+
+    // Catálogo oficial de productos en pesos mexicanos ($ MXN)
+    const PRODUCTOS = [
+      {
+        id: "galleta",
+        nombre: "Galleta con chispas de chocolate sin azúcar",
+        descripcion: "Horneada con proteína limpia y chispas de cacao sin azúcar añadida.",
+        precio: 75.00,
+        etiqueta: "Alta en proteína"
+      },
+      {
+        id: "dona",
+        nombre: "Dona Doble Vainilla",
+        descripcion: "Esponjosa, glaseado ligero sin azúcar y doble toque de vainilla.",
+        precio: 75.00,
+        etiqueta: "Sin azúcar"
+      },
+      {
+        id: "brownie",
+        nombre: "Mini Brownies",
+        descripcion: "Intensos en cacao, textura húmeda y perfectos para tu antojo fit.",
+        precio: 80.00,
+        etiqueta: "Favorito"
+      }
+    ];
+
+    // Tarifario de envío por Ciudad
+    const TARIFAS_ENVIO = {
+      "Tlapa Centro": 0.00,
+      "Surco": 0.00,
+      "San Borja": 0.00
+    };
+
+    // Estado del carrito en memoria
+    const carrito = {
+      galleta: 0,
+      dona: 0,
+      brownie: 0
+    };
+
+    /* ==========================================================================
+       2. UTILIDADES DE FECHA Y DATOS DE EJEMPLO EN LOCALSTORAGE
+       ========================================================================== */
+    function obtenerFechaHoyISO() {
+      const hoy = new Date();
+      const anio = hoy.getFullYear();
+      const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+      const dia = String(hoy.getDate()).padStart(2, "0");
+      return `${anio}-${mes}-${dia}`;
+    }
+
+    function obtenerFechaMananaISO() {
+      const manana = new Date();
+      manana.setDate(manana.getDate() + 1);
+      const anio = manana.getFullYear();
+      const mes = String(manana.getMonth() + 1).padStart(2, "0");
+      const dia = String(manana.getDate()).padStart(2, "0");
+      return `${anio}-${mes}-${dia}`;
+    }
+
+    // Precarga 3 pedidos de prueba si es la primera vez que se abre la app
+    function inicializarPedidosDePrueba() {
+      const guardados = localStorage.getItem(CLAVE_STORAGE);
+      if (!guardados) {
+        const hoy = obtenerFechaHoyISO();
+        const manana = obtenerFechaMananaISO();
+        const pedidosIniciales = [
+          {
+            id: 2001,
+            fechaEntrega: hoy,
+            nombre: "Camila Rojas",
+            celular: "7571012030",
+            ciudad: "Surco",
+            direccion: "Av. Primavera 412, referencia esquina con parque",
+            detalle: "1x Dona Doble Vainilla",
+            subtotal: 75.00,
+            envio: 0.00,
+            total: 75.00
+          },
+          {
+            id: 2002,
+            fechaEntrega: hoy,
+            nombre: "Lucía Paredes",
+            celular: "7572045060",
+            ciudad: "San Borja",
+            direccion: "Calle Las Artes 890, portón negro",
+            detalle: "12x Galleta con chispas de chocolate sin azúcar",
+            subtotal: 900.00,
+            envio: 0.00,
+            total: 900.00
+          },
+          {
+            id: 2003,
+            fechaEntrega: manana,
+            nombre: "Valeria Mendoza",
+            celular: "7573089012",
+            ciudad: "Tlapa Centro",
+            direccion: "Calle Morelos 118, Col. Centro, junto a la papelería",
+            detalle: "2x Mini Brownies",
+            subtotal: 160.00,
+            envio: 0.00,
+            total: 160.00
+          }
+        ];
+        localStorage.setItem(CLAVE_STORAGE, JSON.stringify(pedidosIniciales));
+      }
+    }
+
+    function obtenerPedidos() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAVE_STORAGE)) || [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function guardarPedido(nuevoPedido) {
+      const pedidos = obtenerPedidos();
+      pedidos.unshift(nuevoPedido);
+      localStorage.setItem(CLAVE_STORAGE, JSON.stringify(pedidos));
+    }
+
+    /* ==========================================================================
+       3. RENDERIZADO DEL CATÁLOGO Y CÁLCULO DEL CARRITO
+       ========================================================================== */
+    function renderizarCatalogo() {
+      const contenedor = document.getElementById("listaProductos");
+      contenedor.innerHTML = "";
+
+      PRODUCTOS.forEach((prod) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjeta producto-item";
+
+        const badgeHTML = prod.etiqueta
+          ? `<span class="etiqueta-fit">${prod.etiqueta}</span>`
+          : "";
+
+        tarjeta.innerHTML = `
+          <div class="producto-info">
+            <h3>${prod.nombre}</h3>
+            <p class="producto-desc">${prod.descripcion}</p>
+            <div class="producto-precio">
+              $${prod.precio.toFixed(2)} MXN ${badgeHTML}
+            </div>
+          </div>
+          <div class="controles-cantidad">
+            <button type="button" class="btn-cantidad restar" aria-label="Quitar ${prod.nombre}" data-id="${prod.id}" data-accion="restar">-</button>
+            <span class="valor-cantidad" id="cant-${prod.id}">${carrito[prod.id]}</span>
+            <button type="button" class="btn-cantidad" aria-label="Agregar ${prod.nombre}" data-id="${prod.id}" data-accion="sumar">+</button>
+          </div>
+        `;
+        contenedor.appendChild(tarjeta);
+      });
+
+      // Asignar eventos a los botones + y -
+      contenedor.querySelectorAll(".btn-cantidad").forEach((boton) => {
+        boton.addEventListener("click", () => {
+          const id = boton.getAttribute("data-id");
+          const accion = boton.getAttribute("data-accion");
+          if (accion === "sumar") {
+            carrito[id] += 1;
+          } else if (accion === "restar" && carrito[id] > 0) {
+            carrito[id] -= 1;
+          }
+          document.getElementById(`cant-${id}`).textContent = carrito[id];
+          actualizarResumenCarrito();
+        });
+      });
+    }
+
+    function calcularTotales() {
+      let subtotal = 0;
+      const itemsSeleccionados = [];
+
+      PRODUCTOS.forEach((prod) => {
+        const cant = carrito[prod.id];
+        if (cant > 0) {
+          const importe = cant * prod.precio;
+          subtotal += importe;
+          itemsSeleccionados.push({
+            nombre: prod.nombre,
+            cantidad: cant,
+            importe: importe
+          });
+        }
+      });
+
+      const ciudadSeleccionada = document.getElementById("ciudad").value;
+      const costoEnvio = TARIFAS_ENVIO.hasOwnProperty(ciudadSeleccionada)
+        ? TARIFAS_ENVIO[ciudadSeleccionada]
+        : 0;
+      const total = subtotal + costoEnvio;
+
+      return { subtotal, costoEnvio, total, ciudadSeleccionada, itemsSeleccionados };
+    }
+
+    function actualizarResumenCarrito() {
+      const { subtotal, costoEnvio, total, ciudadSeleccionada, itemsSeleccionados } = calcularTotales();
+      const detalleDiv = document.getElementById("detalleCarrito");
+      const totalesDiv = document.getElementById("totalesCarrito");
+
+      if (itemsSeleccionados.length === 0) {
+        detalleDiv.className = "carrito-vacio";
+        detalleDiv.textContent = "Todavía no agregas snacks. Toca el botón + de arriba.";
+        totalesDiv.classList.add("oculto");
+        return;
+      }
+
+      document.getElementById("errCarrito").classList.remove("activo");
+      detalleDiv.className = "";
+      detalleDiv.innerHTML = itemsSeleccionados
+        .map(
+          (item) => `
+          <div class="linea-resumen">
+            <span>${item.cantidad}x ${item.nombre}</span>
+            <span>$${item.importe.toFixed(2)} MXN</span>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("textoSubtotal").textContent = `$${subtotal.toFixed(2)} MXN`;
+      document.getElementById("textoCiudadEnvio").textContent = ciudadSeleccionada || "elige ciudad";
+      document.getElementById("textoEnvio").textContent = ciudadSeleccionada
+        ? (costoEnvio === 0 ? "Gratis ($0.00 MXN)" : `$${costoEnvio.toFixed(2)} MXN`)
+        : "Por definir";
+      document.getElementById("textoTotal").textContent = `$${total.toFixed(2)} MXN`;
+      totalesDiv.classList.remove("oculto");
+    }
+
+    /* ==========================================================================
+       4. VALIDACIÓN DE FORMULARIO Y ENVÍO POR INSTAGRAM DM
+       ========================================================================== */
+    function validarFormulario() {
+      let esValido = true;
+      const hoy = obtenerFechaHoyISO();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const celular = document.getElementById("celular").value.trim();
+      const ciudad = document.getElementById("ciudad").value;
+      const direccion = document.getElementById("direccion").value.trim();
+      const fecha = document.getElementById("fecha").value;
+      const { itemsSeleccionados } = calcularTotales();
+
+      // Validar carrito con al menos 1 producto
+      if (itemsSeleccionados.length === 0) {
+        document.getElementById("errCarrito").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errCarrito").classList.remove("activo");
+      }
+
+      // Validar nombre
+      if (nombre.length < 3) {
+        document.getElementById("errNombre").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errNombre").classList.remove("activo");
+      }
+
+      // Validar celular mexicano: exactamente 10 dígitos numéricos
+      const regexCelularMexico = /^\d{10}$/;
+      if (!regexCelularMexico.test(celular)) {
+        document.getElementById("errCelular").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errCelular").classList.remove("activo");
+      }
+
+      // Validar ciudad
+      if (!TARIFAS_ENVIO.hasOwnProperty(ciudad)) {
+        document.getElementById("errCiudad").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errCiudad").classList.remove("activo");
+      }
+
+      // Validar dirección
+      if (direccion.length < 6) {
+        document.getElementById("errDireccion").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errDireccion").classList.remove("activo");
+      }
+
+      // Validar fecha (no vacía y no anterior a hoy)
+      if (!fecha || fecha < hoy) {
+        document.getElementById("errFecha").classList.add("activo");
+        esValido = false;
+      } else {
+        document.getElementById("errFecha").classList.remove("activo");
+      }
+
+      return esValido;
+    }
+
+    async function manejarEnvioPedido(evento) {
+      evento.preventDefault();
+      if (!validarFormulario()) {
+        return;
+      }
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const celular = document.getElementById("celular").value.trim();
+      const ciudad = document.getElementById("ciudad").value;
+      const direccion = document.getElementById("direccion").value.trim();
+      const fecha = document.getElementById("fecha").value;
+      const { subtotal, costoEnvio, total, itemsSeleccionados } = calcularTotales();
+
+      const detalleTexto = itemsSeleccionados
+        .map((item) => `${item.cantidad}x ${item.nombre}`)
+        .join(", ");
+
+      // 1. Guardar en localStorage
+      const nuevoPedido = {
+        id: Date.now(),
+        fechaEntrega: fecha,
+        nombre: nombre,
+        celular: celular,
+        ciudad: ciudad,
+        direccion: direccion,
+        detalle: detalleTexto,
+        subtotal: subtotal,
+        envio: costoEnvio,
+        total: total
+      };
+      guardarPedido(nuevoPedido);
+
+      // 2. Construir resumen escrito del pedido
+      const lineasProductos = itemsSeleccionados
+        .map((item) => `• ${item.cantidad}x ${item.nombre} ($${item.importe.toFixed(2)} MXN)`)
+        .join("\n");
+
+      const textoEnvioResumen = costoEnvio === 0 ? "Gratis ($0.00 MXN)" : `$${costoEnvio.toFixed(2)} MXN`;
+
+      const mensajePedido =
+        `¡Hola Minidonis Fit! Quiero hacer un pedido:\n\n` +
+        `Cliente: ${nombre}\n` +
+        `Celular: ${celular}\n` +
+        `Ciudad: ${ciudad}\n` +
+        `Dirección: ${direccion}\n` +
+        `Fecha de entrega: ${fecha}\n\n` +
+        `Pedido:\n${lineasProductos}\n\n` +
+        `Subtotal: $${subtotal.toFixed(2)} MXN\n` +
+        `Envío (${ciudad}): ${textoEnvioResumen}\n` +
+        `TOTAL A PAGAR: $${total.toFixed(2)} MXN`;
+
+      // Mostrar el resumen en pantalla y copiarlo al portapapeles para pegarlo directo en Instagram DM
+      document.getElementById("textoResumenGenerado").textContent = mensajePedido;
+      document.getElementById("avisoExito").style.display = "block";
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(mensajePedido);
+        }
+      } catch (err) {
+        // Si el navegador bloquea el portapapeles automático, el texto queda visible en pantalla
+      }
+
+      // Abrir enlace de Instagram con parámetro de texto incluido
+      const urlDestino = `${URL_INSTAGRAM_BASE}&text=${encodeURIComponent(mensajePedido)}`;
+      window.open(urlDestino, "_blank", "noopener,noreferrer");
+    }
+
+    /* ==========================================================================
+       5. PANEL DE LA EMPRENDEDORA Y EXPORTACIÓN CSV
+       ========================================================================== */
+    function mostrarVista(vista) {
+      document.getElementById("vistaTienda").classList.add("oculto");
+      document.getElementById("vistaAcceso").classList.add("oculto");
+      document.getElementById("vistaPanel").classList.add("oculto");
+      document.getElementById(vista).classList.remove("oculto");
+    }
+
+    function renderizarPanelEmprendedora() {
+      const pedidos = obtenerPedidos();
+      const tbody = document.getElementById("tablaPedidosBody");
+      tbody.innerHTML = "";
+
+      let totalVendido = 0;
+
+      pedidos.forEach((ped) => {
+        totalVendido += Number(ped.total) || 0;
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${ped.fechaEntrega}</td>
+          <td><strong>${ped.nombre}</strong><br><small>${ped.celular}</small></td>
+          <td>${ped.ciudad}<br><small>${ped.direccion}</small></td>
+          <td>${ped.detalle}</td>
+          <td><strong>$${Number(ped.total).toFixed(2)} MXN</strong></td>
+        `;
+        tbody.appendChild(fila);
+      });
+
+      document.getElementById("kpiTotalVendido").textContent = `$${totalVendido.toFixed(2)} MXN`;
+      document.getElementById("kpiCantidadPedidos").textContent = pedidos.length;
+    }
+
+    function exportarPedidosCSV() {
+      const pedidos = obtenerPedidos();
+      const encabezados = [
+        "ID",
+        "Fecha Entrega",
+        "Cliente",
+        "Celular",
+        "Ciudad",
+        "Direccion",
+        "Detalle Pedido",
+        "Subtotal (MXN)",
+        "Envio (MXN)",
+        "Total (MXN)"
+      ];
+
+      const escaparCSV = (valor) => `"${String(valor).replace(/"/g, '""')}"`;
+
+      const filas = pedidos.map((p) =>
+        [
+          p.id,
+          p.fechaEntrega,
+          p.nombre,
+          p.celular,
+          p.ciudad,
+          p.direccion,
+          p.detalle,
+          Number(p.subtotal).toFixed(2),
+          Number(p.envio).toFixed(2),
+          Number(p.total).toFixed(2)
+        ]
+          .map(escaparCSV)
+          .join(",")
+      );
+
+      // BOM UTF-8 para que Excel abra acentos y ñ correctamente
+      const contenidoCSV = "\uFEFF" + [encabezados.join(","), ...filas].join("\n");
+      const blob = new Blob([contenidoCSV], { type: "text/csv;charset=utf-8;" });
+      const enlace = document.createElement("a");
+      enlace.href = URL.createObjectURL(blob);
+      enlace.download = `pedidos_minidonis_fit_${obtenerFechaHoyISO()}.csv`;
+      document.body.appendChild(enlace);
+      enlace.click();
+      document.body.removeChild(enlace);
+    }
+
+    /* ==========================================================================
+       6. ARRANQUE DE LA APLICACIÓN
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      inicializarPedidosDePrueba();
+      renderizarCatalogo();
+
+      // Configurar fecha mínima de entrega = hoy
+      const inputFecha = document.getElementById("fecha");
+      const hoy = obtenerFechaHoyISO();
+      inputFecha.min = hoy;
+      inputFecha.value = hoy;
+
+      // Recalcular envío al cambiar de ciudad
+      document.getElementById("ciudad").addEventListener("change", actualizarResumenCarrito);
+
+      // Filtrar solo números en el campo celular (máximo 10 dígitos)
+      document.getElementById("celular").addEventListener("input", (e) => {
+        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+      });
+
+      // Envío del formulario
+      document.getElementById("formPedido").addEventListener("submit", manejarEnvioPedido);
+
+      // Navegación hacia el panel de la emprendedora
+      document.getElementById("btnAbrirPanel").addEventListener("click", () => {
+        document.getElementById("claveInput").value = "";
+        document.getElementById("errClave").classList.remove("activo");
+        mostrarVista("vistaAcceso");
+      });
+
+      document.getElementById("btnIngresarPanel").addEventListener("click", () => {
+        const claveIngresada = document.getElementById("claveInput").value.trim();
+        if (claveIngresada === CLAVE_DEMO) {
+          document.getElementById("errClave").classList.remove("activo");
+          renderizarPanelEmprendedora();
+          mostrarVista("vistaPanel");
+        } else {
+          document.getElementById("errClave").classList.add("activo");
+        }
+      });
+
+      document.getElementById("btnVolverTienda1").addEventListener("click", () => mostrarVista("vistaTienda"));
+      document.getElementById("btnVolverTienda2").addEventListener("click", () => mostrarVista("vistaTienda"));
+      document.getElementById("btnExportarCSV").addEventListener("click", exportarPedidosCSV);
+    });
+  </script>
+</body>
+</html>
